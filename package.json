@@ -1,0 +1,10 @@
+{
+  "name": "event-manager",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "server",
+    "web",
+    "extension"
+  ]
+}

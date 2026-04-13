@@ -1,0 +1,115 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Domain {
+  id        String   @id @default(cuid())
+  name      String
+  hostname  String   @unique
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  goals Goal[]
+
+  @@map("domains")
+}
+
+model Goal {
+  id          String   @id @default(cuid())
+  domainId    String   @map("domain_id")
+  name        String
+  type        String   @default("macro")
+  description String?
+  position    Int      @default(0)
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  domain   Domain    @relation(fields: [domainId], references: [id], onDelete: Cascade)
+  journeys Journey[]
+
+  @@map("goals")
+}
+
+model Journey {
+  id              String   @id @default(cuid())
+  goalId          String   @map("goal_id")
+  parentJourneyId String?  @map("parent_journey_id")
+  name            String
+  description     String?
+  screenshotUrl   String?  @map("screenshot_url")
+  comment         String?
+  position        Int      @default(0)
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  goal          Goal      @relation(fields: [goalId], references: [id], onDelete: Cascade)
+  parentJourney Journey?  @relation("JourneyHierarchy", fields: [parentJourneyId], references: [id], onDelete: Cascade)
+  subJourneys   Journey[] @relation("JourneyHierarchy")
+  funnels       Funnel[]
+  events        Event[]
+
+  @@map("journeys")
+}
+
+model Funnel {
+  id            String   @id @default(cuid())
+  journeyId     String   @map("journey_id")
+  name          String
+  description   String?
+  screenshotUrl String?  @map("screenshot_url")
+  comment       String?
+  eventCount    Int      @map("event_count")
+  position      Int      @default(0)
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  journey Journey @relation(fields: [journeyId], references: [id], onDelete: Cascade)
+  events  Event[]
+
+  @@map("funnels")
+}
+
+model Event {
+  id            String   @id @default(cuid())
+  journeyId     String?  @map("journey_id")
+  funnelId      String?  @map("funnel_id")
+  name          String
+  eventType     String   @map("event_type")
+  parameters    String   @default("[]")
+  position      Int      @default(0)
+  screenshotUrl String?  @map("screenshot_url")
+  comment       String?
+  isNewCustom   Boolean  @default(false) @map("is_new_custom")
+  isKeyEvent    Boolean  @default(false) @map("is_key_event")
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  journey Journey? @relation(fields: [journeyId], references: [id], onDelete: Cascade)
+  funnel  Funnel?  @relation(fields: [funnelId], references: [id], onDelete: Cascade)
+
+  @@map("events")
+}
+
+model Ga4Event {
+  id          String @id @default(cuid())
+  name        String @unique
+  eventType   String @map("event_type")
+  category    String?
+  subcategory String?
+  description String?
+  parameters  String @default("[]")
+
+  @@map("ga4_events")
+}
+
+model CustomEventLibrary {
+  id         String   @id @default(cuid())
+  name       String   @unique
+  parameters String   @default("[]")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@map("custom_event_library")
+}

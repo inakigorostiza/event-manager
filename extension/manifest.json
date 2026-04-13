@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Journey Map Tool",
+  "version": "1.0.0",
+  "description": "Companion tool for capturing customer journeys with GA4-aligned events",
+  "permissions": ["activeTab", "storage", "tabs", "scripting"],
+  "action": {},
+  "background": {
+    "service_worker": "service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content-script.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {}
+}
