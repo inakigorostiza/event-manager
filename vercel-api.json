@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "installCommand": "npm install",
+  "buildCommand": "cd server && cp prisma/schema.postgres.prisma prisma/schema.prisma && npx prisma generate && npx prisma db push --accept-data-loss && npx tsx prisma/seed.ts",
+  "builds": [
+    {
+      "src": "api/index.ts",
+      "use": "@vercel/node"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "/api/index.ts"
+    }
+  ]
+}

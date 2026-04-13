@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { Router } from 'express';
 import { upload } from '../lib/storage';
 

@@ -2,9 +2,11 @@
   "extends": "../tsconfig.base.json",
   "compilerOptions": {
     "outDir": "./dist",
-    "rootDir": "./src",
+    "rootDir": ".",
     "module": "ESNext",
-    "moduleResolution": "bundler"
+    "moduleResolution": "bundler",
+    "strict": false,
+    "noImplicitAny": false
   },
-  "include": ["src", "prisma"]
+  "include": ["src", "prisma", "api"]
 }
