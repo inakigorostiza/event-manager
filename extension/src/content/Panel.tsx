@@ -307,7 +307,7 @@ export function Panel({ onClose, onToggleInspect, inspectActive }: PanelProps) {
             const res = await fetch(detection.screenshotDataUrl);
             const blob = await res.blob();
             const { url } = await extensionApi.uploadScreenshot(blob, 'element-screenshot.png');
-            await fetch(`http://localhost:3001/api/events/${event.id}`, {
+            await fetch(`https://event-manager-api-hazel.vercel.app/api/events/${event.id}`, {
               method: 'PUT', headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ screenshotUrl: url }),
             });
@@ -610,7 +610,7 @@ export function Panel({ onClose, onToggleInspect, inspectActive }: PanelProps) {
       {status && <div style={S.statusBar}>{status}</div>}
 
       {/* Open in app */}
-      <button onClick={() => window.open(`http://localhost:5173${selectedJourneyId ? `/?journey=${selectedJourneyId}` : ''}`, '_blank')} style={S.link}>
+      <button onClick={() => window.open(`https://event-manager-theta-blue.vercel.app${selectedJourneyId ? `/?journey=${selectedJourneyId}` : ''}`, '_blank')} style={S.link}>
         Open in full app &rarr;
       </button>
     </div>

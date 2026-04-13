@@ -1,4 +1,4 @@
-const API_BASE = 'http://localhost:3001/api';
+const API_BASE = 'https://event-manager-api-hazel.vercel.app/api';
 const QUEUE_KEY = 'offline_queue';
 
 async function flushQueue(): Promise<number> {
